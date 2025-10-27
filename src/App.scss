@@ -11,12 +11,24 @@
   gap: 1rem;
   font-size: 1.2rem;
   text-decoration: none;
+  color: inherit;
 
   padding: 1rem;
 
   background: #fff;
   box-shadow: 0 2px 4px rgba(0, 0, 0, .1);
   border-radius: 8px;
+
+  &:hover {
+    background: #fafafa;
+    transition: background-color .2s ease;
+
+    svg {
+      stroke: #228B22;
+      transform: translateX(.5rem);
+      transition: stroke .2s ease, transform .1s ease;
+    }
+  }
 }
 
 .country__details {

@@ -1,5 +1,7 @@
-import './Page.scss';
+import { NavLink } from 'react-router';
 import { IconBrandGithub, IconWorldPin } from '@tabler/icons-react';
+import './Page.scss';
+
 export default function Page ({ children }) {
   return (
     <div className="page">

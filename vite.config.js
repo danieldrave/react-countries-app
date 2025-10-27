@@ -7,6 +7,7 @@ import path from 'path'
 export default defineConfig({
   plugins: [react()],
   server: {
+    // TODO Generate local certificates
     https: {
       key: fs.readFileSync(path.resolve('./../react-app', 'certificates/localhost-key.pem')),
       cert: fs.readFileSync(path.resolve('./../react-app', 'certificates/localhost.pem')),

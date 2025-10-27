@@ -1,4 +1,6 @@
 import { useEffect, useState } from 'react'
+import { NavLink } from "react-router";
+
 import { IconChevronRight } from '@tabler/icons-react'
 import Loader from './assets/loading.svg'
 
@@ -32,8 +34,6 @@ function App() {
   // todo loading state
   // todo tests
   // todo global state management
-  // todo routing
-  // todo TONIGHT: renaming & github integration
 
   useEffect(() => {
     getCountries().then(data => {
@@ -59,7 +59,11 @@ function App() {
             {!isLoading ? (
               <div className="countries">
                 {countryList.map(country => (
-                  <div key={country.country} className="country">
+                  <NavLink
+                    key={country.country}
+                    to={`/country/${country.country.toLowerCase().replace(/ /g, `-`)}`}
+                    className="country"
+                  >
                     <div className="country__details">
                       <span className="country__flag">
                         { countryFlags.find(flag => flag.iso3 === country.iso3)?.unicodeFlag }
@@ -69,7 +73,7 @@ function App() {
                       </span>
                     </div>
                     <IconChevronRight size={20} />
-                  </div>
+                  </NavLink>
                 ))}
               </div>
             ) : (
