@@ -1,0 +1,85 @@
+import { useEffect, useState } from 'react'
+import { IconChevronRight } from '@tabler/icons-react'
+import Loader from './assets/loading.svg'
+
+import './App.scss'
+import Page from './components/Page/Page.jsx';
+
+function App() {
+  const [countries, setCountries] = useState([])
+  const [countryFlags, setCountryFlags] = useState([])
+  const [search, setSearch] = useState(``);
+
+  const getCountries = async () => {
+    const response = await fetch(`https://countriesnow.space/api/v0.1/countries`);
+    const { data } = await response.json();
+    return data;
+  };
+
+  const getCountryFlags = async () => {
+    const res = await fetch(`https://countriesnow.space/api/v0.1/countries/flag/unicode`);
+    const { data } = await res.json();
+    return data;
+  };
+
+  const countryList = countries.filter(country => country.country
+    .toLowerCase()
+    .includes(search.toLowerCase()));
+
+  const isLoading = countryList.length === 0;
+
+  // todo search
+  // todo loading state
+  // todo tests
+  // todo global state management
+  // todo routing
+  // todo TONIGHT: renaming & github integration
+
+  useEffect(() => {
+    getCountries().then(data => {
+      setCountries(data.sort((a, b) => a.country.localeCompare(b.country)));
+
+      getCountryFlags().then(flagData => {
+        setCountryFlags(flagData);
+      });
+  });
+  }, []);
+
+
+  return (
+    <Page>
+      <div className="App">
+        <div className="card">
+          <div className="card__header">
+            <h2 className="mt-0 mb-1">Countries</h2>
+          </div>
+          <div
+            className={`card__body ${isLoading ? 'card__body--loading' : ''}`}
+          >
+            {!isLoading ? (
+              <div className="countries">
+                {countryList.map(country => (
+                  <div key={country.country} className="country">
+                    <div className="country__details">
+                      <span className="country__flag">
+                        { countryFlags.find(flag => flag.iso3 === country.iso3)?.unicodeFlag }
+                      </span>
+                      <span className="country__name">
+                        {country.country}
+                      </span>
+                    </div>
+                    <IconChevronRight size={20} />
+                  </div>
+                ))}
+              </div>
+            ) : (
+              <img src={Loader} alt="Loading..." className="loader" />
+            )}
+          </div>
+        </div>
+      </div>
+    </Page>
+  )
+}
+
+export default App
