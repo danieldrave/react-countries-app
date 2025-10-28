@@ -1,5 +1,7 @@
 import { useEffect, useState } from 'react'
-import { NavLink } from "react-router";
+import { NavLink } from 'react-router';
+import { useDispatch } from 'react-redux';
+import { setFlags } from './store';
 
 import { IconChevronRight } from '@tabler/icons-react'
 import Loader from './assets/loading.svg'
@@ -13,6 +15,8 @@ function App() {
   const [countryFlags, setCountryFlags] = useState([]);
   const [search, setSearch] = useState(``);
 
+  const dispatch = useDispatch();
+
   const getCountries = async () => {
     const response = await fetch(`https://countriesnow.space/api/v0.1/countries`);
     const { data } = await response.json();
@@ -22,6 +26,7 @@ function App() {
   const getCountryFlags = async () => {
     const res = await fetch(`https://countriesnow.space/api/v0.1/countries/flag/unicode`);
     const { data } = await res.json();
+    dispatch(setFlags(data));
     return data;
   };
 
@@ -32,7 +37,6 @@ function App() {
   const isLoading = countryList.length === 0;
 
   // todo tests
-  // todo global state management - add flags to global store for reference
 
   useEffect(() => {
     getCountries().then(data => {

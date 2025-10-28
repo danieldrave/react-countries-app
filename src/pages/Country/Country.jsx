@@ -1,5 +1,6 @@
 import { useParams } from "react-router"
 import { useEffect, useState } from "react";
+import { useSelector } from "react-redux";
 
 import './Country.scss';
 import Page from "../../components/Page/Page";
@@ -7,6 +8,7 @@ import Page from "../../components/Page/Page";
 export default function Country () {
   const id = useParams().id;
   const [data, setData] = useState(null);
+  const flags = useSelector(state => state.flags);
 
   const getCountryData = async countryId => {
     const response = await fetch(`https://countriesnow.space/api/v0.1/countries/population`, {
@@ -26,7 +28,7 @@ export default function Country () {
     <Page>
       {data ? (
         <div className="country-data">
-          <h2>Country ({data.code})</h2>
+          <h2>{data.country} {flags.find(flag => flag.iso3 === data.code)?.unicodeFlag}</h2>
           <table>
             <thead>
               <tr>
