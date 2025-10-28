@@ -4,7 +4,7 @@ import { createBrowserRouter } from "react-router";
 
 // Component imports
 import App from "./App.jsx";
-import Country from "./components/Country/Country.jsx";
+import Country from "./pages/Country/Country.jsx";
 
 export const router = createBrowserRouter([
   {

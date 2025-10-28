@@ -10,7 +10,10 @@ export default function Page ({ children }) {
           <IconWorldPin size={32} />
           City Explorer
         </h2>
-        <a href="https://github.com/danieldrave">
+        <a
+          href="https://github.com/danieldrave/react-countries-app"
+          target="_blank"
+        >
           <IconBrandGithub />
           <span>View on GitHub</span>
         </a>

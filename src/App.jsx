@@ -31,9 +31,8 @@ function App() {
   const isLoading = countryList.length === 0;
 
   // todo search
-  // todo loading state
   // todo tests
-  // todo global state management
+  // todo global state management - add flags to global store for reference
 
   useEffect(() => {
     getCountries().then(data => {
@@ -44,7 +43,6 @@ function App() {
       });
   });
   }, []);
-
 
   return (
     <Page>
