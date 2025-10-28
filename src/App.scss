@@ -42,10 +42,19 @@
   height: 40px;
 }
 
-.card__body {
-  &--loading {
+.card {
+  &__header {
     display: flex;
-    justify-content: center;
+    justify-content: space-between;
     align-items: center;
+    margin-bottom: 1rem;
+  }
+
+  &__body {
+    &--loading {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
   }
 }

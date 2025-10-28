@@ -6,10 +6,11 @@ import Loader from './assets/loading.svg'
 
 import './App.scss'
 import Page from './components/Page/Page.jsx';
+import Search from './components/Search/Search.jsx';
 
 function App() {
-  const [countries, setCountries] = useState([])
-  const [countryFlags, setCountryFlags] = useState([])
+  const [countries, setCountries] = useState([]);
+  const [countryFlags, setCountryFlags] = useState([]);
   const [search, setSearch] = useState(``);
 
   const getCountries = async () => {
@@ -30,14 +31,12 @@ function App() {
 
   const isLoading = countryList.length === 0;
 
-  // todo search
   // todo tests
   // todo global state management - add flags to global store for reference
 
   useEffect(() => {
     getCountries().then(data => {
       setCountries(data.sort((a, b) => a.country.localeCompare(b.country)));
-
       getCountryFlags().then(flagData => {
         setCountryFlags(flagData);
       });
@@ -50,6 +49,10 @@ function App() {
         <div className="card">
           <div className="card__header">
             <h2 className="mt-0 mb-1">Countries</h2>
+            <Search
+              search={search}
+              onSearch={setSearch}
+            />
           </div>
           <div
             className={`card__body ${isLoading ? 'card__body--loading' : ''}`}
