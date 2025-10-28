@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { NavLink } from 'react-router';
-import { useDispatch } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import { setFlags } from './store';
 
 import { IconChevronRight } from '@tabler/icons-react'
@@ -16,6 +16,7 @@ function App() {
   const [search, setSearch] = useState(``);
 
   const dispatch = useDispatch();
+  const flags = useSelector(state => state.flags);
 
   const getCountries = async () => {
     const response = await fetch(`https://countriesnow.space/api/v0.1/countries`);
@@ -71,7 +72,7 @@ function App() {
                   >
                     <div className="country__details">
                       <span className="country__flag">
-                        { countryFlags.find(flag => flag.iso3 === country.iso3)?.unicodeFlag }
+                        {flags.find(flag => flag.iso3 === country.iso3)?.unicodeFlag}
                       </span>
                       <span className="country__name">
                         {country.country}
