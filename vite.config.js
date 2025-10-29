@@ -6,6 +6,9 @@ import path from 'path'
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [react()],
+  test: {
+    environment: `happy-dom`,
+  },
   server: {
     // TODO Generate local certificates
     https: {

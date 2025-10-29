@@ -1,4 +1,5 @@
-import './Search.scss';
+import './Search.scss'
+
 const Search = ({ search, onSearch }) => {
   return (
     <input
